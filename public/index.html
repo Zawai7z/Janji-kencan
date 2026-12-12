@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JanjiKencan — Buat Undangan Kencan Interaktif</title>
+  <meta name="description" content="Rencanakan kencan romantis: pilih tanggal, tempat makan, aktivitas, lalu kirim undangan interaktif ke doi!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-orb orb-3" aria-hidden="true"></div>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <a href="/" class="brand" id="brandLink">
+      <span class="brand-icon" aria-hidden="true">💌</span>
+      <span class="brand-name">Janji<span>Kencan</span></span>
+    </a>
+    <nav class="nav-tabs" id="mainNav" aria-label="Menu utama">
+      <button type="button" class="nav-btn active" data-view="create">✨ Buat Ajakan</button>
+      <button type="button" class="nav-btn" data-view="list">
+        📅 Daftar Janji <span class="badge" id="inviteCountBadge">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- VIEW 1: CREATE DATE INVITATION -->
+    <section id="createView" class="view active">
+      <div class="hero">
+        <span class="pill">💘 Rencana Kencan anti-wacana</span>
+        <h1>Ajak Doi Kencan dengan <span class="serif-accent">Undangan Spesial</span></h1>
+        <p class="hero-sub">
+          Pilih tanggal, tempat makan, sampai aktivitas setelahnya — lalu kirim link undangan interaktif lengkap dengan tiket kencan digital!
+        </p>
+      </div>
+
+      <div class="planner-grid">
+        <!-- Form Card -->
+        <form id="dateForm" class="card form-card" novalidate>
+          <!-- Step 1: Siapa & Kapan -->
+          <div class="form-section">
+            <div class="section-head">
+              <span class="step-num">1</span>
+              <div>
+                <h2>Siapa &amp; Kapan?</h2>
+                <p>Isi nama kalian dan jadwal kencan yang pas</p>
+              </div>
+            </div>
+
+            <div class="input-row">
+              <div class="field">
+                <label for="fromName">Nama Kamu</label>
+                <input type="text" id="fromName" name="fromName" placeholder="misal: Zawai" maxlength="50" required />
+              </div>
+              <div class="field">
+                <label for="toName">Nama Doi</label>
+                <input type="text" id="toName" name="toName" placeholder="misal: Aulia" maxlength="50" required />
+              </div>
+            </div>
+
+            <div class="input-row">
+              <div class="field">
+                <label for="dateInput">Tanggal Kencan</label>
+                <input type="date" id="dateInput" name="date" required />
+              </div>
+              <div class="field">
+                <label for="timeInput">Jam Ketemuan</label>
+                <input type="time" id="timeInput" name="time" value="18:30" required />
+              </div>
+            </div>
+
+            <div class="quick-times" aria-label="Pilihan cepat waktu">
+              <button type="button" class="chip" data-time="10:30">☕ Brunch 10:30</button>
+              <button type="button" class="chip" data-time="16:00">🌅 Sore Santai 16:00</button>
+              <button type="button" class="chip active" data-time="18:30">🌙 Dinner 18:30</button>
+              <button type="button" class="chip" data-time="20:00">✨ Night Date 20:00</button>
+            </div>
+          </div>
+
+          <!-- Step 2: Makan di Mana -->
+          <div class="form-section">
+            <div class="section-head">
+              <span class="step-num">2</span>
+              <div>
+                <h2>Mau Makan di Mana?</h2>
+                <p>Pilih menu favorit atau tulis tempat impian kalian</p>
+              </div>
+            </div>
+
+            <div class="option-grid" id="foodOptions">
+              <button type="button" class="option-card active" data-value="Ramen & Gyoza Hangat">
+                <span class="opt-emoji">🍜</span>
+                <span class="opt-title">Ramen Jepang</span>
+                <span class="opt-desc">Kuah hangat &amp; gyoza</span>
+              </button>
+              <button type="button" class="option-card" data-value="All You Can Eat BBQ">
+                <span class="opt-emoji">🥩</span>
+                <span class="opt-title">AYCE BBQ</span>
+                <span class="opt-desc">Nge-grill bareng sepuasnya</span>
+              </button>
+              <button type="button" class="option-card" data-value="Kafe Estetik & Kopi">
+                <span class="opt-emoji">☕</span>
+                <span class="opt-title">Kafe Estetik</span>
+                <span class="opt-desc">Kopi, pastry &amp; deep talk</span>
+              </button>
+              <button type="button" class="option-card" data-value="Sushi & Matcha">
+                <span class="opt-emoji">🍣</span>
+                <span class="opt-title">Sushi Date</span>
+                <span class="opt-desc">Salmon mentai &amp; matcha</span>
+              </button>
+              <button type="button" class="option-card" data-value="Steak & Fine Dining">
+                <span class="opt-emoji">🕯️</span>
+                <span class="opt-title">Romantic Dinner</span>
+                <span class="opt-desc">Candle light &amp; steak</span>
+              </button>
+              <button type="button" class="option-card" data-value="Street Food & Angkringan">
+                <span class="opt-emoji">🍢</span>
+                <span class="opt-title">Street Food</span>
+                <span class="opt-desc">Jajan santai malam-malam</span>
+              </button>
+            </div>
+
+            <div class="input-row mt-sm">
+              <div class="field">
+                <label for="customFood">Atau Tulis Menu / Tempat Makan Lain (Opsional)</label>
+                <input type="text" id="customFood" placeholder="misal: Mie Gacoan / Bakso President" maxlength="80" />
+              </div>
+              <div class="field">
+                <label for="locationInput">Nama Lokasi / Daerah</label>
+                <input type="text" id="locationInput" placeholder="misal: Kayutangan Heritage, Malang" maxlength="100" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Aktivitas & Dress Code -->
+          <div class="form-section">
+            <div class="section-head">
+              <span class="step-num">3</span>
+              <div>
+                <h2>Habis Makan Ngapain?</h2>
+                <p>Lengkapi agenda biar kencannya makin berkesan</p>
+              </div>
+            </div>
+
+            <div class="chip-grid" id="activityOptions">
+              <button type="button" class="chip active" data-value="Nonton Bioskop">🎬 Nonton Bioskop</button>
+              <button type="button" class="chip" data-value="Photobox & Jalan Sore">📸 Photobox &amp; Jalan</button>
+              <button type="button" class="chip" data-value="Beli Es Krim & Ngobrol">🍦 Es Krim &amp; Ngobrol</button>
+              <button type="button" class="chip" data-value="Main Arcade / Timezone">🕹️ Main Arcade</button>
+              <button type="button" class="chip" data-value="Karaoke Berdua">🎤 Karaoke Bareng</button>
+              <button type="button" class="chip" data-value="Night Ride Keliling Kota">🛵 Night Ride</button>
+            </div>
+
+            <div class="field mt-sm">
+              <label>Dress Code / Vibe</label>
+              <div class="chip-grid" id="dressOptions">
+                <button type="button" class="chip active" data-value="Kasual Santai & Nyaman">👕 Kasual Santai</button>
+                <button type="button" class="chip" data-value="Rapi & Elegan">✨ Rapi Elegan</button>
+                <button type="button" class="chip" data-value="Outfit Warna Senada">🫶 Couple Senada</button>
+                <button type="button" class="chip" data-value="Bebas Sesuka Hatimu">🌈 Bebas Aja</button>
+              </div>
+            </div>
+
+            <div class="field mt-sm">
+              <label for="noteInput">Pesan Manis untuk Doi</label>
+              <textarea id="noteInput" rows="3" maxlength="280" placeholder="misal: Udah lama nih nggak quality time bareng. Kamu nggak perlu mikir apa-apa, aku yang traktir!"></textarea>
+            </div>
+          </div>
+
+          <div id="formError" class="alert-error hidden" role="alert"></div>
+
+          <button type="submit" class="btn-primary btn-lg" id="submitBtn">
+            <span>💌 Buat Undangan &amp; Dapatkan Link</span>
+          </button>
+        </form>
+
+        <!-- Live Preview Ticket -->
+        <aside class="preview-col">
+          <div class="sticky-wrap">
+            <div class="preview-label">✨ Live Preview Tiket Kencan</div>
+            <div class="ticket-card" id="liveTicket">
+              <div class="ticket-top">
+                <div class="ticket-badge">DATE PASS</div>
+                <div class="ticket-couple">
+                  <span id="prevFrom">Kamu</span>
+                  <span class="heart-sep">♥</span>
+                  <span id="prevTo">Doi</span>
+                </div>
+                <p class="ticket-tagline">Undangan Kencan Spesial</p>
+              </div>
+              <div class="ticket-divider" aria-hidden="true"></div>
+              <div class="ticket-body">
+                <div class="ticket-meta">
+                  <div>
+                    <span class="meta-label">TANGGAL</span>
+                    <strong id="prevDate">Pilih tanggal</strong>
+                  </div>
+                  <div>
+                    <span class="meta-label">JAM</span>
+                    <strong id="prevTime">18:30 WIB</strong>
+                  </div>
+                </div>
+                <div class="ticket-item">
+                  <span class="meta-label">MAKAN</span>
+                  <strong id="prevFood">Ramen &amp; Gyoza Hangat</strong>
+                  <small id="prevLocation">Lokasi fleksibel</small>
+                </div>
+                <div class="ticket-item">
+                  <span class="meta-label">AKTIVITAS</span>
+                  <strong id="prevActivity">Nonton Bioskop</strong>
+                </div>
+                <div class="ticket-item">
+                  <span class="meta-label">DRESS CODE</span>
+                  <strong id="prevDress">Kasual Santai &amp; Nyaman</strong>
+                </div>
+                <blockquote class="ticket-quote" id="prevNote">
+                  “Aku udah nggak sabar ketemu kamu!”
+                </blockquote>
+              </div>
+            </div>
+
+            <!-- Share Box (appears after submit) -->
+            <div id="createdResult" class="card result-card hidden">
+              <div class="result-head">
+                <span class="result-check">🎉</span>
+                <div>
+                  <h3>Undangan Siap Dikirim!</h3>
+                  <p>Bagikan link ini ke doi biar dia bisa klik <strong>Mau!</strong></p>
+                </div>
+              </div>
+              <div class="share-url-box">
+                <input type="text" id="shareUrlInput" readonly aria-label="Link undangan kencan" />
+                <button type="button" class="btn-secondary" id="copyLinkBtn">Salin</button>
+              </div>
+              <div class="result-actions">
+                <button type="button" class="btn-primary" id="openInviteBtn">👀 Buka Mode Doi</button>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp" id="shareWaBtn">💬 Kirim via WA</a>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 2: LIST OF DATES (HISTORY DASHBOARD) -->
+    <section id="listView" class="view">
+      <div class="list-header">
+        <div>
+          <h1>Daftar <span class="serif-accent">Janji Kencan</span></h1>
+          <p class="hero-sub">Pantau semua ajakan yang sudah dibuat dan lihat siapa yang sudah bilang "Mau!" 💕</p>
+        </div>
+        <button type="button" class="btn-primary" id="newFromListBtn">+ Buat Janji Baru</button>
+      </div>
+      <div id="invitesList" class="invites-grid"></div>
+    </section>
+
+    <!-- VIEW 3: INTERACTIVE INVITATION VIEW (FOR DOI) -->
+    <section id="inviteView" class="view">
+      <div class="invite-stage" id="inviteStage">
+        <!-- Ask State -->
+        <div id="inviteAskCard" class="card invite-card">
+          <div class="envelope-icon" aria-hidden="true">💌</div>
+          <span class="pill">Ada Undangan Spesial Buat Kamu!</span>
+          <h1 class="invite-title">
+            Hai <span id="invToName" class="serif-accent">Kamu</span>,
+            <br />mau kencan sama <span id="invFromName">Aku</span>?
+          </h1>
+
+          <div class="invite-summary">
+            <div class="sum-row">
+              <span>📅 Kapan</span>
+              <strong id="invDateTime">-</strong>
+            </div>
+            <div class="sum-row">
+              <span>🍽️ Makan</span>
+              <strong id="invFood">-</strong>
+            </div>
+            <div class="sum-row">
+              <span>📍 Tempat</span>
+              <strong id="invLocation">-</strong>
+            </div>
+            <div class="sum-row">
+              <span>🎡 Aktivitas</span>
+              <strong id="invActivity">-</strong>
+            </div>
+            <div class="sum-row">
+              <span>👗 Dress Code</span>
+              <strong id="invDress">-</strong>
+            </div>
+          </div>
+
+          <blockquote class="invite-note" id="invNote"></blockquote>
+
+          <div class="field reply-field">
+            <label for="replyNoteInput">Tulis balasan manis (opsional):</label>
+            <input type="text" id="replyNoteInput" maxlength="200" placeholder="misal: Mau banget! Jangan telat jemput ya 😆" />
+          </div>
+
+          <div class="rsvp-zone" id="rsvpZone">
+            <button type="button" class="btn-primary btn-yes" id="acceptBtn">
+              💕 Mau Banget! Gas!
+            </button>
+            <button type="button" class="btn-no" id="declineBtn">
+              😅 Nggak dulu deh
+            </button>
+          </div>
+          <p class="tease-msg" id="teaseMsg"></p>
+        </div>
+
+        <!-- Accepted State (Digital Boarding Pass) -->
+        <div id="inviteAcceptedCard" class="accepted-wrap hidden">
+          <div class="accepted-banner">
+            <span class="pill pill-success">✅ JANJI KENCAN RESMI DIKONFIRMASI!</span>
+            <h2>Yeay! <span id="accToName" class="serif-accent">Doi</span> bilang MAU! 🎉</h2>
+            <p id="countdownText" class="countdown-pill"></p>
+          </div>
+
+          <div class="ticket-card ticket-confirmed">
+            <div class="ticket-top">
+              <div class="ticket-badge">CONFIRMED DATE PASS ♥</div>
+              <div class="ticket-couple">
+                <span id="accFrom">Kamu</span>
+                <span class="heart-sep">♥</span>
+                <span id="accTo">Doi</span>
+              </div>
+              <p class="ticket-tagline">Simpan tiket ini sebagai bukti janji anti-batal!</p>
+            </div>
+            <div class="ticket-divider" aria-hidden="true"></div>
+            <div class="ticket-body">
+              <div class="ticket-meta">
+                <div>
+                  <span class="meta-label">TANGGAL</span>
+                  <strong id="accDate">-</strong>
+                </div>
+                <div>
+                  <span class="meta-label">JAM</span>
+                  <strong id="accTime">-</strong>
+                </div>
+              </div>
+              <div class="ticket-item">
+                <span class="meta-label">MAKAN &amp; LOKASI</span>
+                <strong id="accFood">-</strong>
+                <small id="accLocation">-</small>
+              </div>
+              <div class="ticket-item">
+                <span class="meta-label">AKTIVITAS</span>
+                <strong id="accActivity">-</strong>
+              </div>
+              <div class="ticket-item">
+                <span class="meta-label">DRESS CODE</span>
+                <strong id="accDress">-</strong>
+              </div>
+              <blockquote class="ticket-quote" id="accNote"></blockquote>
+              <div class="reply-bubble hidden" id="accReplyBox">
+                <span class="meta-label">BALASAN DOI</span>
+                <p id="accReplyText"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accepted-actions">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" id="gcalBtn">📅 Simpan ke Google Calendar</a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp" id="accWaBtn">💬 Kabari via WhatsApp</a>
+            <button type="button" class="btn-secondary" id="backHomeBtn">✨ Buat Ajakan Sendiri</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Dibuat dengan 💖 untuk <strong>Vibe Coding To Live</strong> · Deployed on <strong>SKALO Cloud</strong></p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
