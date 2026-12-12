@@ -180,5 +180,6 @@ app.get('*', (req, res) => {
 });
 
 app.listen(PORT, HOST, () => {
-  console.log(`JanjiKencan server running at http://${HOST}:${PORT}`);
+  console.log(`JanjiKencan server running at http://localhost:${PORT} (listening on ${HOST}:${PORT})`);
 });
+
