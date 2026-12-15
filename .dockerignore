@@ -1,6 +1,7 @@
 node_modules
+.next
 .git
-.gitignore
-data
+.env
+.env*.local
 *.log
 README.md

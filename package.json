@@ -1,16 +1,31 @@
 {
   "name": "janjikencan-web",
-  "version": "1.0.0",
-  "description": "Aplikasi web perencana & undangan kencan interaktif — Vibe Coding To Live",
-  "main": "server.js",
+  "version": "2.0.0",
+  "private": true,
+  "description": "JanjiKencan v2 — Platform perencana & undangan kencan interaktif (Next.js, TypeScript, Tailwind CSS, Supabase)",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.0.0"
   },
   "dependencies": {
-    "express": "^4.21.2"
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "lucide-react": "^1.91.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
   }
 }
