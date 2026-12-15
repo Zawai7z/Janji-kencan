@@ -1,11 +1,11 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { getSupabaseEnv } from "@/lib/supabase/env";
 
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
 
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  const { url: supabaseUrl, publishableKey: supabaseKey } = getSupabaseEnv();
 
   if (!supabaseUrl || !supabaseKey) {
     return supabaseResponse;
@@ -57,4 +57,3 @@ export async function updateSession(request: NextRequest) {
 
   return supabaseResponse;
 }
-

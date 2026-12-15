@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import { createClient } from "@/lib/supabase/server";
+import { getSupabaseEnv } from "@/lib/supabase/env";
 import { Navbar } from "@/components/Navbar";
 import { GuestClaimSync } from "@/components/GuestClaimSync";
 import "./globals.css";
@@ -41,6 +42,9 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const publicEnv = getSupabaseEnv();
+  const safeRuntimeEnvScript = `window.__JANJIKENCAN_ENV__=${JSON.stringify(publicEnv).replace(/</g, "\\u003c")};`;
+
   let navUser: { id: string; email?: string; name: string } | null = null;
 
   try {
@@ -68,6 +72,9 @@ export default async function RootLayout({
 
   return (
     <html lang="id" className={`${jakarta.variable} ${playfair.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: safeRuntimeEnvScript }} />
+      </head>
       <body className="flex min-h-screen flex-col font-sans antialiased">
         {/* Ambient background orbs */}
         <div
